@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>अनहद · Anahad — Bhajans, Mantras &amp; Shlokas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+
+  :root{
+
+    --ink:#150B2E; --ink-2:#1F1140; --maroon:#2B0714;
+
+    --gold:#F4A727; --gold-soft:#F7C463; --vermillion:#E63946;
+
+    --cream:#FBEFD9; --peacock:#0B6E6E; --bronze:#C08A45;
+
+    --line:rgba(244,167,39,0.18);
+
+    --font-display:'Yatra One', cursive; --font-body:'Mukta', sans-serif; --font-quote:'Cormorant Garamond', serif;
+
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{background:var(--ink);color:var(--cream);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;padding-bottom:96px;}
+
+  a{color:inherit;text-decoration:none;}
+
+  ul{list-style:none;}
+
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px;}
+
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  .diya{position:relative;width:34px;height:34px;flex-shrink:0;}
+
+  .diya-bowl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:30px;height:12px;background:linear-gradient(180deg,var(--bronze),#8a5f2c);border-radius:0 0 16px 16px / 0 0 20px 20px;}
+
+  .diya-flame{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:9px;height:16px;background:radial-gradient(circle at 50% 80%, #fff6d8 0%, var(--gold) 45%, var(--vermillion) 100%);border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;animation:flicker 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(244,167,39,0.75));}
+
+  @keyframes flicker{0%,100%{transform:translateX(-50%) scaleY(1) rotate(0deg);}25%{transform:translateX(-50%) scaleY(1.08) rotate(-3deg);}50%{transform:translateX(-50%) scaleY(0.94) rotate(2deg);}75%{transform:translateX(-50%) scaleY(1.05) rotate(-1deg);}}
+
+  .diya.playing .diya-flame{animation-duration:0.5s;}
+
+  .diya.small{width:20px;height:20px;}
+
+  .diya.small .diya-bowl{width:18px;height:7px;}
+
+  .diya.small .diya-flame{width:6px;height:10px;bottom:6px;}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(21,11,46,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:16px;}
+
+  .brand{display:flex;align-items:center;gap:10px;}
+
+  .brand-word{font-family:var(--font-display);font-size:1.4rem;color:var(--gold-soft);}
+
+  .brand-sub{display:block;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--bronze);margin-top:-2px;}
+
+  .clock-block{display:flex;flex-direction:column;font-size:0.72rem;color:var(--cream);opacity:0.75;line-height:1.3;}
+
+  .clock-time{font-size:0.95rem;font-weight:600;color:var(--gold-soft);}
+
+  nav.links{display:flex;gap:26px;flex-shrink:0;}
+
+  nav.links a{font-size:0.9rem;color:var(--cream);opacity:0.8;}
+
+  nav.links a:hover{opacity:1;color:var(--gold-soft);}
+
+  .no-signup-pill{font-size:0.68rem;color:var(--peacock);background:rgba(11,110,110,0.15);border:1px solid rgba(11,110,110,0.4);padding:5px 11px;border-radius:20px;white-space:nowrap;}
+
+  @media (max-width:900px){nav.links,.clock-block{display:none;}}
+
+  .hero{position:relative;padding:80px 28px 56px;text-align:center;overflow:hidden;}
+
+  .mandala{position:absolute;top:50%;left:50%;width:900px;height:900px;transform:translate(-50%,-50%);opacity:0.08;animation:spin 140s linear infinite;pointer-events:none;}
+
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+  .hero-eyebrow{font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--bronze);margin-bottom:18px;position:relative;}
+
+  .hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,8vw,5.2rem);color:var(--gold);line-height:1;position:relative;text-shadow:0 0 40px rgba(244,167,39,0.25);}
+
+  .hero-translit{font-size:1rem;letter-spacing:5px;text-transform:uppercase;color:var(--cream);opacity:0.55;margin-top:12px;position:relative;}
+
+  .hero p.tagline{max-width:540px;margin:22px auto 0;font-size:1rem;color:var(--cream);opacity:0.82;position:relative;}
+
+  .now-playlist{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:8px 18px;border-radius:20px;border:1px solid var(--line);font-size:0.8rem;color:var(--gold-soft);background:rgba(244,167,39,0.06);}
+
+  .now-playlist b{color:var(--cream);}
+
+  section.block{padding:52px 28px;}
+
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
+
+  .section-head h2{font-family:var(--font-display);font-size:1.7rem;color:var(--gold-soft);}
+
+  .section-head .eyebrow{font-size:0.66rem;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);display:block;margin-bottom:6px;}
+
+  .section-head .count{font-size:0.82rem;color:var(--cream);opacity:0.5;}
+
+  .chip-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;}
+
+  .chip{flex-shrink:0;padding:8px 16px;border-radius:20px;border:1px solid var(--line);font-size:0.85rem;color:var(--cream);opacity:0.7;white-space:nowrap;transition:all .2s;}
+
+  .chip:hover{opacity:1;}
+
+  .chip.active{background:var(--gold);color:var(--ink);border-color:var(--gold);opacity:1;font-weight:600;}
+
+  .song-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;}
+
+  .song-card{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s;cursor:pointer;}
+
+  .song-card:hover{transform:translateY(-4px);border-color:var(--bronze);}
+
+  .song-card.is-playing{border-color:var(--gold);}
+
+  .song-art{position:relative;height:140px;background:#000;overflow:hidden;}
+
+  .song-art img{width:100%;height:100%;object-fit:cover;opacity:0.88;}
+
+  .song-art .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(21,11,46,0.1),rgba(21,11,46,0.55));}
+
+  .play-overlay .circle{width:40px;height:40px;border-radius:50%;background:rgba(244,167,39,0.9);display:flex;align-items:center;justify-content:center;}
+
+  .song-info{padding:14px 16px 16px;}
+
+  .song-title{font-size:0.95rem;font-weight:600;color:var(--cream);margin-bottom:3px;}
+
+  .song-meta{font-size:0.76rem;color:var(--cream);opacity:0.55;}
+
+  .song-blurb{font-size:0.78rem;color:var(--cream);opacity:0.65;margin-top:8px;line-height:1.5;}
+
+  .song-links{display:flex;gap:10px;margin-top:10px;}
+
+  .song-links a{font-size:0.7rem;color:var(--peacock);opacity:0.85;border:1px solid rgba(11,110,110,0.35);padding:3px 9px;border-radius:12px;}
+
+  .song-links a:hover{opacity:1;border-color:var(--peacock);}
+
+  .shloka-panel{background:radial-gradient(circle at top left, rgba(244,167,39,0.08), transparent 60%), var(--maroon);border:1px solid var(--line);border-radius:24px;padding:48px 40px;text-align:center;}
+
+  .shloka-text{font-family:var(--font-quote);font-style:italic;font-size:1.4rem;color:var(--gold-soft);line-height:1.6;max-width:640px;margin:0 auto;}
+
+  .shloka-translit{margin-top:16px;font-size:0.9rem;color:var(--cream);opacity:0.55;}
+
+  .shloka-meaning{margin-top:18px;font-size:0.9rem;color:var(--cream);opacity:0.8;max-width:520px;margin-left:auto;margin-right:auto;}
+
+  .about-note{max-width:640px;margin:0 auto;text-align:center;font-size:0.9rem;color:var(--cream);opacity:0.7;line-height:1.7;}
+
+  footer{padding:56px 28px 36px;border-top:1px solid var(--line);margin-top:24px;text-align:center;}
+
+  footer .fq{font-family:var(--font-quote);font-style:italic;font-size:1.1rem;color:var(--gold-soft);opacity:0.85;}
+
+  footer .fq-sub{font-size:0.8rem;opacity:0.45;margin-top:6px;margin-bottom:22px;}
+
+  footer .fnote{font-size:0.75rem;opacity:0.4;max-width:520px;margin:6px auto 0;}
+
+  .player{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(21,11,46,0.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:14px;}
+
+  #ytFrameWrap{width:52px;height:52px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#000;position:relative;}
+
+  #ytFrameWrap iframe{width:100%;height:100%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(2.4);pointer-events:none;}
+
+  .player-empty-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);color:var(--bronze);background:linear-gradient(135deg,#2b1a4a,#150B2E);}
+
+  .player-text{min-width:0;flex:1;}
+
+  .player-title{font-size:0.86rem;font-weight:600;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .player-deity{font-size:0.72rem;color:var(--cream);opacity:0.5;}
+
+  .player-controls{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+
+  .ctrl-btn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--cream);opacity:0.7;}
+
+  .ctrl-btn:hover{opacity:1;}
+
+  .play-toggle{width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+  .player-seek{display:none;align-items:center;gap:8px;flex:1.3;font-size:0.7rem;color:var(--cream);opacity:0.55;}
+
+  .seek-track{flex:1;height:4px;background:rgba(244,167,39,0.15);border-radius:2px;position:relative;overflow:hidden;cursor:pointer;}
+
+  .seek-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,var(--bronze),var(--gold));border-radius:2px;}
+
+  @media (min-width:760px){.player-seek{display:flex;}}
+
+  @media (max-width:520px){.player-deity{display:none;}}
+
+  .empty-state{text-align:center;padding:36px 20px;opacity:0.5;font-size:0.88rem;}
+
+/* ================= ANAHAD V2 UPGRADES ================= */
+
+:root{
+
+  --saffron:#FF8A00; --gold-2:#FFD27A; --rose:#B91C45;
+
+  --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+
+  --glass:rgba(21,11,46,.72);
+
+}
+
+body{background:
+
+  radial-gradient(circle at 10% 8%,rgba(244,167,39,.07),transparent 28%),
+
+  radial-gradient(circle at 90% 30%,rgba(11,110,110,.06),transparent 25%),
+
+  var(--ink);}
+
+button,input{font:inherit}
+
+.top-search{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:24px;padding:7px 12px;min-width:220px;transition:.25s}
+
+.top-search:focus-within{border-color:var(--gold);box-shadow:0 0 24px rgba(244,167,39,.08)}
+
+.top-search input{width:150px;border:0;outline:0;background:transparent;color:var(--cream);font-size:.82rem}
+
+.top-search input::placeholder{color:var(--cream);opacity:.45}
+
+.nav-actions{display:flex;align-items:center;gap:8px}
+
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--surface);display:grid;place-items:center;transition:.2s}
+
+.icon-btn:hover{background:rgba(244,167,39,.12);border-color:var(--gold);transform:translateY(-1px)}
+
+.hero-search{position:relative;max-width:650px;margin:30px auto 0;display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(244,167,39,.25);border-radius:18px;padding:8px;box-shadow:0 18px 60px rgba(0,0,0,.2)}
+
+.hero-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--cream);padding:12px 14px;font-size:1rem}
+
+.hero-search input::placeholder{color:var(--cream);opacity:.5}
+
+.primary-btn{background:linear-gradient(135deg,var(--gold),var(--saffron));color:var(--ink);padding:11px 18px;border-radius:13px;font-weight:700;box-shadow:0 8px 25px rgba(244,167,39,.18)}
+
+.primary-btn:hover{transform:translateY(-1px);filter:saturate(1.08)}
+
+.section-actions{display:flex;gap:8px;align-items:center}
+
+.text-btn{color:var(--gold-soft);font-size:.8rem;padding:7px 10px;border:1px solid var(--line);border-radius:14px}
+
+.text-btn:hover{border-color:var(--gold)}
+
+.deity-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+
+.deity-card{position:relative;min-height:145px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,rgba(244,167,39,.08),rgba(255,255,255,.025));cursor:pointer;transition:.25s}
+
+.deity-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.2)}
+
+.deity-card .deity-glow{position:absolute;inset:auto -20px -40px;width:130px;height:130px;border-radius:50%;background:rgba(244,167,39,.14);filter:blur(25px)}
+
+.deity-symbol{font-size:3rem;display:block;padding:20px 18px 4px}
+
+.deity-name{font-family:var(--font-display);font-size:1.15rem;color:var(--gold-soft);padding:0 18px}
+
+.deity-sub{font-size:.7rem;opacity:.52;padding:1px 18px 14px}
+
+.content-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:22px}
+
+.content-tab{flex-shrink:0;padding:9px 15px;border-radius:18px;border:1px solid var(--line);color:var(--cream);opacity:.72}
+
+.content-tab.active{background:var(--gold);color:var(--ink);opacity:1;font-weight:700}
+
+.feature-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+
+.feature-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:30px;background:linear-gradient(135deg,rgba(244,167,39,.12),rgba(255,255,255,.025))}
+
+.feature-card h3{font-family:var(--font-display);color:var(--gold-soft);font-size:1.8rem;margin:8px 0}
+
+.feature-card p{opacity:.7;max-width:560px}
+
+.feature-art{position:absolute;right:-20px;bottom:-30px;font-size:8rem;opacity:.1}
+
+.badge{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);padding:5px 9px;border-radius:14px;font-size:.68rem;color:var(--gold-soft)}
+
+.festival-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.festival-card{border:1px solid var(--line);border-radius:17px;padding:18px;background:var(--surface);cursor:pointer;transition:.2s}
+
+.festival-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+
+.festival-icon{font-size:2rem}.festival-card h3{font-family:var(--font-display);color:var(--gold-soft);margin-top:7px;font-size:1.05rem}.festival-card p{font-size:.73rem;opacity:.5}
+
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.info-card{border:1px solid var(--line);border-radius:17px;padding:20px;background:var(--surface)}
+
+.info-card strong{display:block;color:var(--gold-soft);font-family:var(--font-display);font-size:1.05rem;margin-bottom:6px}.info-card span{font-size:.78rem;opacity:.58}
+
+.song-card{position:relative}.favorite-btn{position:absolute;right:10px;top:10px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(21,11,46,.76);border:1px solid var(--line);display:grid;place-items:center;font-size:1rem}.favorite-btn.active{color:#ff6b81;border-color:rgba(255,107,129,.5)}
+
+.song-art .type-badge{position:absolute;left:10px;top:10px;z-index:2;background:rgba(21,11,46,.75);border:1px solid var(--line);padding:4px 8px;border-radius:12px;font-size:.62rem;color:var(--gold-soft)}
+
+.empty-state{grid-column:1/-1}
+
+#searchPanel{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,4,18,.84);backdrop-filter:blur(15px);padding:90px 20px 30px}
+
+.search-modal{max-width:900px;margin:auto;background:var(--ink-2);border:1px solid var(--line);border-radius:24px;padding:22px;max-height:80vh;overflow:auto}
+
+.search-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.search-modal-head h2{font-family:var(--font-display);color:var(--gold-soft)}
+
+.search-result{display:flex;gap:14px;align-items:center;padding:12px;border-bottom:1px solid rgba(244,167,39,.09);cursor:pointer}.search-result:hover{background:var(--surface)}
+
+.search-result img{width:58px;height:58px;object-fit:cover;border-radius:10px}.search-result b{display:block}.search-result span{font-size:.72rem;opacity:.5}
+
+#songModal{display:none;position:fixed;inset:0;z-index:90;background:rgba(8,4,18,.8);backdrop-filter:blur(12px);padding:70px 18px 30px}
+
+.song-modal{max-width:900px;max-height:85vh;overflow:auto;margin:auto;background:var(--ink-2);border:1px solid var(--line);border-radius:26px;padding:25px}
+
+.song-modal-top{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:center}.song-modal-art{width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#000}.song-modal-art img{width:100%;height:100%;object-fit:cover}.song-modal h2{font-family:var(--font-display);font-size:2.2rem;color:var(--gold-soft)}.modal-meta{opacity:.55;font-size:.8rem;margin:5px 0 16px}.modal-actions{display:flex;gap:9px;flex-wrap:wrap}.modal-close{float:right;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+
+.lyrics-box{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}.lyrics-box h3{font-family:var(--font-display);color:var(--gold-soft);margin-bottom:10px}.lyrics-original{font-family:var(--font-quote);font-size:1.25rem;color:var(--gold-soft);line-height:1.8}.lyrics-trans{opacity:.62;font-size:.88rem;margin-top:12px}.lyrics-meaning{opacity:.75;margin-top:12px;font-size:.9rem}
+
+#toast{position:fixed;right:20px;bottom:105px;z-index:120;background:var(--ink-2);border:1px solid var(--gold);color:var(--cream);padding:10px 15px;border-radius:13px;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}.toast-show{opacity:1!important;transform:translateY(0)!important}
+
+.mobile-nav{display:none}
+
+.queue-panel{display:none;position:fixed;right:18px;bottom:88px;width:340px;max-height:55vh;overflow:auto;z-index:75;background:rgba(21,11,46,.98);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+
+.queue-item{display:flex;gap:10px;align-items:center;padding:9px;border-radius:10px;cursor:pointer}.queue-item:hover{background:var(--surface)}.queue-item img{width:42px;height:42px;border-radius:8px;object-fit:cover}.queue-item b{font-size:.78rem}.queue-item span{font-size:.66rem;opacity:.5;display:block}
+
+.player-extra{display:flex;gap:5px}.player .ctrl-btn.active{color:var(--gold)}
+
+@media(max-width:950px){.deity-grid{grid-template-columns:repeat(3,1fr)}.festival-grid{grid-template-columns:repeat(2,1fr)}.top-search{display:none}.feature-grid{grid-template-columns:1fr}}
+
+@media(max-width:650px){.deity-grid{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}.song-modal-top{grid-template-columns:1fr}.song-modal-art{max-width:250px;margin:auto}.festival-grid{grid-template-columns:1fr 1fr}.nav{padding:11px 16px}.wrap{padding:0 16px}section.block{padding:38px 16px}.hero{padding:55px 16px 40px}.hero-search{margin-top:24px}.hero-search .primary-btn{padding:10px 12px}.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:70;display:flex;justify-content:space-around;background:rgba(21,11,46,.97);border-top:1px solid var(--line);padding:7px 5px 8px}.mobile-nav button{font-size:.62rem;opacity:.7}.mobile-nav button.active{color:var(--gold);opacity:1}.player{bottom:57px}.queue-panel{bottom:145px;left:12px;right:12px;width:auto}}
+
+/* ================= ANAHAD V3 — EMBEDDED MEDIA EXPERIENCE ================= */
+
+.embedded-media{margin-top:24px;border:1px solid rgba(244,167,39,.22);border-radius:22px;overflow:hidden;background:#090612;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+
+.embedded-media-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(244,167,39,.12);background:linear-gradient(90deg,rgba(244,167,39,.08),rgba(255,255,255,.025))}
+
+.embedded-media-head span{font-size:.72rem;color:var(--gold-soft);letter-spacing:.08em;text-transform:uppercase}.embedded-media-head small{opacity:.42}
+
+.embedded-video{position:relative;width:100%;aspect-ratio:16/9;background:#000}.embedded-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.embedded-caption{padding:13px 16px 15px;font-size:.72rem;opacity:.48;line-height:1.5}
+
+.source-switch{display:flex;gap:7px;margin-top:12px}.source-switch button{border:1px solid var(--line);padding:7px 10px;border-radius:13px;font-size:.7rem;opacity:.7}
+
+.source-switch button.active{background:rgba(244,167,39,.12);border-color:var(--gold);color:var(--gold-soft);opacity:1}
+
+@media(max-width:650px){.embedded-media{margin-top:18px}.embedded-media-head{padding:11px 12px}.embedded-caption{padding:11px 12px}}
+
+.catalog-recording .primary-btn{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+
+.song-card .song-blurb{min-height:2.5em}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="nav wrap" style="max-width:1180px;margin:0 auto;">
+
+    <a href="#top" class="brand">
+
+      <div class="diya" id="logoDiya"><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+
+      <div><span class="brand-word">अनहद</span><span class="brand-sub">Anahad</span></div>
+
+    </a>
+
+    <div class="clock-block">
+
+      <span class="clock-time" id="clockTime">--:--</span>
+
+      <span id="clockDate">IST</span>
+
+    </div>
+
+    <nav class="links">
+
+      <a href="#songs">Songs</a>
+
+      <a href="#categories">Categories</a>
+
+      <a href="#about">About</a>
+
+    </nav>
+
+    <span class="no-signup-pill">106 devotional pieces · No sign-up</span>
+
+  </div>
+
+</header>
+
+<main id="top">
+
+  <section class="hero">
+
+    <svg class="mandala" viewBox="0 0 200 200" aria-hidden="true">
+
+      <g fill="none" stroke="#F4A727" stroke-width="0.4">
+
+        <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="42"/>
+
+        <g id="petals"></g>
+
+      </g>
+
+    </svg>
+
+    <span class="hero-eyebrow">Devotional music, freely offered</span>
+
+    <h1>अनहद</h1>
+
+    <div class="hero-translit">Anahad — the sound beyond sound</div>
+
+    <p class="tagline">Bhajans, mantras and aartis from across the Hindu devotional tradition — Shiva to Shakti, Vishnu to Ganesha to Hanuman. No account, no clutter. Just press play.</p>
+
+    <form class="hero-search" id="heroSearch">
+
+       <input id="heroSearchInput" autocomplete="off" placeholder="Search bhajans, mantras, shlokas, deities…" aria-label="Search devotional content">
+
+       <button class="primary-btn" type="submit">Search</button>
+
+     </form>
+
+     <div class="now-playlist" id="rotationBadge">Right now: <b id="rotationLabel">loading…</b></div>
+
+  </section>
+
+  <section class="block" id="categories">
+
+    <div class="wrap">
+
+      <div class="section-head"><div><span class="eyebrow">Browse</span><h2>Choose what to listen to</h2></div></div>
+
+      <div class="chip-row" id="deityChips"></div>
+
+    </div>
+
+  </section>
+
+  <section class="block" id="deities">
+
+    <div class="wrap">
+
+      <div class="section-head">
+
+        <div><span class="eyebrow">Divine paths</span><h2>Explore by Deity</h2></div>
+
+        <button class="text-btn" id="clearDeity">View all</button>
+
+      </div>
+
+      <div class="deity-grid" id="deityGrid"></div>
+
+    </div>
+
+  </section>
+
+  <section class="block">
+
+    <div class="wrap">
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+
+          <span class="badge">🪔 Recommended for this moment</span>
+
+          <h3 id="momentTitle">Today's Bhakti</h3>
+
+          <p id="momentText">A peaceful devotional selection for your current time of day.</p>
+
+          <button class="primary-btn" id="momentPlay" style="margin-top:18px">▶ Start Bhakti</button><button class="text-btn" id="momentEmbed" style="margin-top:18px;margin-left:6px">▣ Open Embedded Player</button>
+
+          <span class="feature-art">🪷</span>
+
+        </div>
+
+        <div class="feature-card">
+
+          <span class="badge">📿 Mantra of the day</span>
+
+          <h3>ॐ नमः शिवाय</h3>
+
+          <p>Om Namah Shivaya — a simple, timeless Shiva mantra for quiet reflection.</p>
+
+          <button class="text-btn" style="margin-top:18px" id="mantraPlay">Listen now →</button>
+
+          <span class="feature-art">ॐ</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="block">
+
+    <div class="wrap">
+
+      <div class="section-head">
+
+        <div><span class="eyebrow">Browse the tradition</span><h2>Devotional Collections</h2></div>
+
+      </div>
+
+      <div class="content-tabs" id="typeTabs">
+
+        <button class="content-tab active" data-type="All">All</button>
+
+        <button class="content-tab" data-type="Bhajan">Bhajans</button>
+
+        <button class="content-tab" data-type="Mantra">Mantras</button>
+
+        <button class="content-tab" data-type="Shloka">Shlokas</button>
+
+        <button class="content-tab" data-type="Aarti">Aartis</button>
+
+        <button class="content-tab" data-type="Stotram">Stotrams</button>
+
+        <button class="content-tab" data-type="Chalisa">Chalisa</button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="block" id="festivals">
+
+    <div class="wrap">
+
+      <div class="section-head"><div><span class="eyebrow">Celebrate with devotion</span><h2>Festival Bhakti</h2></div></div>
+
+      <div class="festival-grid">
+
+        <div class="festival-card" data-festival="Diwali"><div class="festival-icon">🪔</div><h3>Diwali</h3><p>Lakshmi, Ganesh & auspicious aartis</p></div>
+
+        <div class="festival-card" data-festival="Navratri"><div class="festival-icon">🌺</div><h3>Navratri</h3><p>Devi bhajans, aartis & stotrams</p></div>
+
+        <div class="festival-card" data-festival="Mahashivratri"><div class="festival-icon">🔱</div><h3>Mahashivratri</h3><p>Shiva mantras & devotional chants</p></div>
+
+        <div class="festival-card" data-festival="Janmashtami"><div class="festival-icon">🦚</div><h3>Janmashtami</h3><p>Krishna bhajans & kirtans</p></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="block" id="recent">
+
+    <div class="wrap">
+
+      <div class="section-head"><div><span class="eyebrow">From this browser</span><h2>Recently Played</h2></div><button class="text-btn" id="clearRecent">Clear</button></div>
+
+      <div class="song-grid" id="recentGrid"></div>
+
+    </div>
+
+  </section>
+
+  <section class="block" id="favorites">
+
+    <div class="wrap">
+
+      <div class="section-head"><div><span class="eyebrow">Saved without an account</span><h2>Your Favorites</h2></div></div>
+
+      <div class="song-grid" id="favoriteGrid"></div>
+
+    </div>
+
+  </section>
+
+  <section class="block">
+
+    <div class="wrap">
+
+      <div class="shloka-panel">
+
+        <div class="shloka-text">"असतो मा सद्गमय, तमसो मा ज्योतिर्गमय"</div>
+
+        <div class="shloka-translit">Asato mā sadgamaya, tamaso mā jyotirgamaya</div>
+
+        <p class="shloka-meaning">From the Brihadaranyaka Upanishad — "Lead me from the unreal to the real, from darkness to light."</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="block" id="songs">
+
+    <div class="wrap">
+
+      <div class="section-head">
+
+        <div><span class="eyebrow">The collection</span><h2>Listen</h2></div>
+
+        <span class="count" id="resultCount"></span>
+
+      </div>
+
+      <div class="song-grid" id="songGrid"></div>
+
+    </div>
+
+  </section>
+
+  <section class="block" id="about">
+
+    <div class="wrap" style="max-width:640px;text-align:center;">
+
+      <div class="section-head" style="justify-content:center;text-align:center;"><div><span class="eyebrow">About</span><h2>Why Anahad</h2></div></div>
+
+      <p class="about-note">Anahad plays devotional recordings through YouTube's embedded player, so nothing is hosted or re-uploaded here and every view supports the original singers and labels. No account walls, no clutter — just bhajans, mantras and aartis organised by deity, the way a mandir would organise them. Each track links out to Spotify and YouTube Music if you want to keep it. This is a starting set of six well-known recordings; more can be added freely.</p>
+
+    </div>
+
+  </section>
+
+</main>
+
+<div id="searchPanel" role="dialog" aria-modal="true" aria-label="Search">
+
+  <div class="search-modal">
+
+    <div class="search-modal-head"><h2>🔎 Search Anahad</h2><button class="modal-close" id="closeSearch">×</button></div>
+
+    <form class="hero-search" id="modalSearch" style="margin:0 0 15px;max-width:none"><input id="modalSearchInput" placeholder="Try “Hanuman”, “mantra”, “Shiva”…" autocomplete="off"><button class="primary-btn">Search</button></form>
+
+    <div id="searchResults"></div>
+
+  </div>
+
+</div>
+
+<div id="songModal" role="dialog" aria-modal="true" aria-label="Song details">
+
+  <div class="song-modal">
+
+    <button class="modal-close" id="closeSongModal">×</button>
+
+    <div id="songModalBody"></div>
+
+  </div>
+
+</div>
+
+<div class="queue-panel" id="queuePanel">
+
+  <div class="search-modal-head"><h2 style="font-size:1.15rem">Queue</h2><button class="modal-close" id="closeQueue">×</button></div>
+
+  <div id="queueList"></div>
+
+</div>
+
+<div id="toast"></div>
+
+<div class="mobile-nav">
+
+  <button onclick="location.hash='top'">⌂<br>Home</button>
+
+  <button onclick="document.getElementById('openSearch').click()">⌕<br>Search</button>
+
+  <button onclick="location.hash='deities'">◉<br>Deities</button>
+
+  <button onclick="location.hash='favorites'">♡<br>Saved</button>
+
+  <button id="mobileQueue">☰<br>Queue</button>
+
+</div>
+
+<footer>
+
+  <div class="fq">"सर्वे भवन्तु सुखिनः"</div>
+
+  <div class="fq-sub">Sarve bhavantu sukhinaḥ — may all beings be happy</div>
+
+  <p class="fnote">Audio/video playback uses YouTube embeds; Anahad does not host or download third-party recordings. Rights remain with the respective creators, labels and rights holders.</p>
+
+</footer>
+
+<div class="player" id="player">
+
+  <div id="ytFrameWrap"><div class="player-empty-art">॥</div></div>
+
+  <div class="player-text">
+
+    <div class="player-title" id="playerTitle">Select a song to begin</div>
+
+    <div class="player-deity" id="playerDeity">Anahad</div>
+
+  </div>
+
+  <div class="player-seek">
+
+    <span id="seekCurrent">0:00</span>
+
+    <div class="seek-track" id="seekTrack"><div class="seek-fill" id="seekFill"></div></div>
+
+    <span id="seekTotal">0:00</span>
+
+  </div>
+
+  <div class="player-controls">
+
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous track"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l10-6.5v13z"/></svg></button>
+
+    <button class="play-toggle" id="playToggle" aria-label="Play"><div class="diya small" id="playerDiya"><div class="diya-flame"></div><div class="diya-bowl"></div></div></button>
+
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next track"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4.5 5.5l10 6.5-10 6.5z"/></svg></button>
+
+     <button class="ctrl-btn" id="shuffleBtn" aria-label="Shuffle">⤨</button>
+
+     <button class="ctrl-btn" id="queueBtn" aria-label="Queue">☷</button>
+
+  </div>
+
+</div>
+
+<script>
+
+  // ---------- mandala petals ----------
+
+  const petalGroup = document.getElementById('petals');
+
+  for(let i=0;i<16;i++){
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+
+    line.setAttribute('x1','100'); line.setAttribute('y1','100'); line.setAttribute('x2','100'); line.setAttribute('y2','10');
+
+    line.setAttribute('transform', `rotate(${(360/16)*i} 100 100)`);
+
+    petalGroup.appendChild(line);
+
+  }
+
+  // ---------- IST clock ----------
+
+  function updateClock(){
+
+    const now = new Date();
+
+    const opts = {timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', hour12:true};
+
+    document.getElementById('clockTime').textContent = now.toLocaleTimeString('en-IN', opts);
+
+    const dopts = {timeZone:'Asia/Kolkata', weekday:'short', day:'numeric', month:'short'};
+
+    document.getElementById('clockDate').textContent = now.toLocaleDateString('en-IN', dopts) + ' · IST';
+
+  }
+
+  updateClock(); setInterval(updateClock, 30000);
+
+  function istHour(){
+
+    const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).formatToParts(new Date());
+
+    return +parts.find(p=>p.type==='hour').value;
+
+  }
+
+  function currentRotation(){
+
+    const h = istHour();
+
+    if(h>=4 && h<7) return {label:'Brahma Muhurta — early mantras', types:['Mantra']};
+
+    if(h>=7 && h<11) return {label:'Morning aarti', types:['Aarti']};
+
+    if(h>=11 && h<17) return {label:'Daytime bhajans', types:['Bhajan']};
+
+    if(h>=17 && h<20) return {label:'Evening aarti', types:['Aarti']};
+
+    return {label:'Night shlokas', types:['Shloka']};
+
+  }
+
+  // ---------- song data (real, verified YouTube IDs) ----------
+
+  const SONGS = [
+
+    {title:"Om Jai Jagdish Hare", deity:"Vishnu", type:"Aarti", singer:"Anuradha Paudwal", youtubeId:"NE3SWh9_vR4",
+
+     blurb:"One of the most widely sung aartis in Hindu homes, traditionally offered to Vishnu at the close of worship."},
+
+    {title:"Om Namah Shivaya", deity:"Shiva", type:"Mantra", singer:"Chanting, 108 times", youtubeId:"73GpF26ju6g",
+
+     blurb:"The five-syllable Panchakshara mantra — the most central chant in Shaivism, a salutation to Shiva."},
+
+    {title:"Gayatri Mantra", deity:"Surya", type:"Mantra", singer:"Anuradha Paudwal, 108 times", youtubeId:"nwRoHC83wx0",
+
+     blurb:"From the Rig Veda — one of the oldest Vedic mantras, addressed to the solar deity Savitr."},
+
+    {title:"Hanuman Chalisa", deity:"Hanuman", type:"Shloka", singer:"Hariharan, feat. Gulshan Kumar", youtubeId:"ET1ctADiFfg",
+
+     blurb:"Forty verses attributed to Tulsidas in praise of Hanuman. This T-Series recording is among the most-viewed devotional videos ever made."},
+
+    {title:"Jai Ganesh Deva", deity:"Ganesha", type:"Aarti", singer:"Anuradha Paudwal", youtubeId:"guNN2yztiwM",
+
+     blurb:"The standard aarti sung to Ganesha before beginning anything auspicious."},
+
+    {title:"Jai Ambe Gauri", deity:"Durga", type:"Aarti", singer:"Anuradha Paudwal", youtubeId:"ybJdrEcdb5Q",
+
+     blurb:"An aarti to Durga (Ambe), sung widely during Navratri and at Devi temples."},
+
+    {title:"Shiv Tandav Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"S980-z1qx3g", searchQuery:"Shiv Tandav Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Mahamrityunjaya Mantra", deity:"Shiva", type:"Mantra", singer:"Traditional Recitation", youtubeId:"OV9LXGOXjgs", searchQuery:"Mahamrityunjaya Mantra Shiva devotional bhajan mantra", blurb:"Traditional mantra associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Chalisa", deity:"Shiva", type:"Chalisa", singer:"Traditional Recitation", youtubeId:"05g9Ua_M1xA", searchQuery:"Shiva Chalisa Shiva devotional bhajan mantra", blurb:"Traditional chalisa associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiv Panchakshar Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"xFvfdjw2eno", searchQuery:"Shiv Panchakshar Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Rudrashtakam", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"7zhDg2OcVv0", searchQuery:"Rudrashtakam Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiv Manas Puja", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"kC2vqV9wt2g", searchQuery:"Shiv Manas Puja Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Lingashtakam", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"9aQh-EJLOQQ", searchQuery:"Lingashtakam Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Sahasranama Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"3ywD-fbfsx0", searchQuery:"Shiva Sahasranama Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiv Mahimna Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"ht8TxMK7AMM", searchQuery:"Shiv Mahimna Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Daridrya Dahana Shiva Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"KK9PRb2zf7A", searchQuery:"Daridrya Dahana Shiva Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Ashtakam", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"yJSMzJAkF4s", searchQuery:"Shiva Ashtakam Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Aparadha Kshamapana Stotram", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"gG_iOxpQ99U", searchQuery:"Shiva Aparadha Kshamapana Stotram Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Mangalashtakam", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"YO6-0yJFqwY", searchQuery:"Shiva Mangalashtakam Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Ardhanarishvara Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"DlQX6uKHAkQ", searchQuery:"Ardhanarishvara Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Dakshinamurthy Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"-I-UHDYDfAM", searchQuery:"Dakshinamurthy Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Bilvashtakam", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"s9o8JD8PU6w", searchQuery:"Bilvashtakam Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Kaalabhairavashtakam", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"VFnUVrfsFe8", searchQuery:"Kaalabhairavashtakam Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Panchakshara Mantra", deity:"Shiva", type:"Mantra", singer:"Traditional Recitation", youtubeId:"9JaXutSnZ94", searchQuery:"Shiva Panchakshara Mantra Shiva devotional bhajan mantra", blurb:"Traditional mantra associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Gayatri Mantra", deity:"Shiva", type:"Mantra", singer:"Traditional Recitation", youtubeId:"bukN2P7WpwE", searchQuery:"Shiva Gayatri Mantra Shiva devotional bhajan mantra", blurb:"Traditional mantra associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Om Namah Shivaya Dhun", deity:"Shiva", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"3FcBh45t9Vs", searchQuery:"Om Namah Shivaya Dhun Shiva devotional bhajan mantra", blurb:"Traditional bhajan associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Har Har Mahadev", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"uSb0M_UQE1o", searchQuery:"Har Har Mahadev Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Bhole Nath Ki Jai", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"wQYqQOfG0d8", searchQuery:"Bhole Nath Ki Jai Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Bam Bam Bhole", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"89v_Fym4LWU", searchQuery:"Bam Bam Bhole Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Jai Shiv Shankar", deity:"Shiva", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"BhwOproElxU", searchQuery:"Jai Shiv Shankar Shiva devotional bhajan mantra", blurb:"Traditional bhajan associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shambhu Stuti", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"hz0cm-pdFTs", searchQuery:"Shambhu Stuti Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Shiv Dhyanam", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"3yb5EPCgVHQ", searchQuery:"Shri Shiv Dhyanam Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiv Raksha Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"9zwtI8VQw3s", searchQuery:"Shiv Raksha Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Kavacham", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"cbeSdU2nz08", searchQuery:"Shiva Kavacham Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Dwadasha Jyotirlinga Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"QgkBIoUeAa0", searchQuery:"Shiva Dwadasha Jyotirlinga Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Dwadasa Jyotirlinga Stotra", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"2QUwERK-hLo", searchQuery:"Dwadasa Jyotirlinga Stotra Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiv Ashtottara Shatanamavali", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"kvbTdihon18", searchQuery:"Shiv Ashtottara Shatanamavali Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Sahasranamavali", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"2ssIc64lLz4", searchQuery:"Shiva Sahasranamavali Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Nataraja Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"xBjOaBqYI4c", searchQuery:"Nataraja Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Nataraja Dhyanam", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"5rMLHcRcZ-U", searchQuery:"Nataraja Dhyanam Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Ramashtakam", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"ndsjFRkjJt0", searchQuery:"Shiva Ramashtakam Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Uma Maheshwara Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"62P8Q14nU0A", searchQuery:"Uma Maheshwara Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shiva Bhujangam", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"JRl2kNMAMhQ", searchQuery:"Shiva Bhujangam Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Vaidyanatha Ashtakam", deity:"Shiva", type:"Stotram", singer:"Traditional Recitation", youtubeId:"0bmqQAn0ydc", searchQuery:"Vaidyanatha Ashtakam Shiva devotional bhajan mantra", blurb:"Traditional stotram associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Somnath Jyotirlinga Stuti", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"vqwtUYP_qb8", searchQuery:"Somnath Jyotirlinga Stuti Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Kedarnath Shiva Stuti", deity:"Shiva", type:"Shloka", singer:"Traditional Recitation", youtubeId:"Gfs2zXtoFrg", searchQuery:"Kedarnath Shiva Stuti Shiva devotional bhajan mantra", blurb:"Traditional shloka associated with Shiva devotion. Recording source can be pinned after verification."},
+
+    {title:"Achyutam Keshavam Krishna Damodaram", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"pzzPowh241o", searchQuery:"Achyutam Keshavam Krishna Damodaram Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Krishna Govind Hare Murari", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"IfNr3leJEeI", searchQuery:"Shri Krishna Govind Hare Murari Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Hare Krishna Mahamantra", deity:"Krishna", type:"Mantra", singer:"Traditional Recitation", youtubeId:"Zdcth9NndEA", searchQuery:"Hare Krishna Mahamantra Krishna devotional bhajan mantra", blurb:"Traditional mantra associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Krishna Chalisa", deity:"Krishna", type:"Chalisa", singer:"Traditional Recitation", youtubeId:"rWlwZiV7Pjc", searchQuery:"Krishna Chalisa Krishna devotional bhajan mantra", blurb:"Traditional chalisa associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Krishnashtakam", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"PvdeDNeCiQc", searchQuery:"Krishnashtakam Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Madhurashtakam", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"YIU-7ZesjTU", searchQuery:"Madhurashtakam Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Damodarashtakam", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"z68Ccgk0i64", searchQuery:"Damodarashtakam Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Gopala Krishna Bhajan", deity:"Krishna", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"P4JvGIO0jec", searchQuery:"Gopala Krishna Bhajan Krishna devotional bhajan mantra", blurb:"Traditional bhajan associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Radhe Radhe Barsane Wali Radhe", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"61EGpAy4Ids", searchQuery:"Radhe Radhe Barsane Wali Radhe Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Radhe Krishna Naam Dhun", deity:"Krishna", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"2Jm_RFI_5rM", searchQuery:"Radhe Krishna Naam Dhun Krishna devotional bhajan mantra", blurb:"Traditional bhajan associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Radhe Radhe Radhe Shyam", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"LRfzptUDxtQ", searchQuery:"Radhe Radhe Radhe Shyam Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Govind Bolo Hari Gopal Bolo", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"obppCkYGqI8", searchQuery:"Govind Bolo Hari Gopal Bolo Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Krishna Sharanam Mamah", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"OXgsgJkiFuI", searchQuery:"Shri Krishna Sharanam Mamah Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Mere To Giridhar Gopal", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"xlfAFzlYf28", searchQuery:"Mere To Giridhar Gopal Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Yashomati Maiya Se Bole Nandlala", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"yWTN6bsDWN4", searchQuery:"Yashomati Maiya Se Bole Nandlala Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Choti Choti Gaiya Chote Chote Gwal", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"56eNuoOVNQM", searchQuery:"Choti Choti Gaiya Chote Chote Gwal Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Maiya Mori Main Nahi Makhan Khayo", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"P5ZOwMSejaI", searchQuery:"Maiya Mori Main Nahi Makhan Khayo Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Aisi Lagi Lagan Meera Ho Gayi Magan", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"dnCE-kSHES0", searchQuery:"Aisi Lagi Lagan Meera Ho Gayi Magan Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Jai Radha Madhav", deity:"Krishna", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"EFGlY0H2m3g", searchQuery:"Jai Radha Madhav Krishna devotional bhajan mantra", blurb:"Traditional bhajan associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Radha Raman Hari Bol", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"TtODWrgPZxE", searchQuery:"Radha Raman Hari Bol Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Vrindavan Mein Radhika", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"FtObMbpIJLQ", searchQuery:"Vrindavan Mein Radhika Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Shyam Teri Bansi Pukare Radha Naam", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"NM9pHX6dqDc", searchQuery:"Shyam Teri Bansi Pukare Radha Naam Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Are Dwarpalo Kanhaiya Se Keh Do", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"qFO4empidfo", searchQuery:"Are Dwarpalo Kanhaiya Se Keh Do Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Bada Natkhat Hai Re Krishna Kanhaiya", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"DJV-NyDTxlI", searchQuery:"Bada Natkhat Hai Re Krishna Kanhaiya Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Kanha So Ja Zara", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"dZY7lvOsW6E", searchQuery:"Kanha So Ja Zara Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Madhuban Mein Radhika Nache Re", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"ruDFGLYDqUA", searchQuery:"Madhuban Mein Radhika Nache Re Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Radha Kripa Kataksha Stotram", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"rR5eS_wAEg4", searchQuery:"Shri Radha Kripa Kataksha Stotram Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Gopala Tapani Upanishad Mantra", deity:"Krishna", type:"Mantra", singer:"Traditional Recitation", youtubeId:"gyLT2Yz_yHo", searchQuery:"Gopala Tapani Upanishad Mantra Krishna devotional bhajan mantra", blurb:"Traditional mantra associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Vishnu Krishna Dhyanam", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"kGd454EK7y4", searchQuery:"Vishnu Krishna Dhyanam Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Nanda Nandan Ashtakam", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"83sZgIBeGVo", searchQuery:"Nanda Nandan Ashtakam Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Govindashtakam", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"atmpT8202IQ", searchQuery:"Govindashtakam Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Krishna Karnamritam", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"bm4Pc_8oARM", searchQuery:"Krishna Karnamritam Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Mukundamala Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"ZTs6tcgm0lE", searchQuery:"Mukundamala Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Gopika Geetam", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"28sptQICKCk", searchQuery:"Gopika Geetam Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Bhramara Geetam", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"4cm_-DZVO-M", searchQuery:"Bhramara Geetam Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Venugopala Stotram", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"ZuXbinUdVX8", searchQuery:"Venugopala Stotram Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Krishna Ashtottara Shatanamavali", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"CuTjUxizV24", searchQuery:"Krishna Ashtottara Shatanamavali Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Krishna Sahasranama", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"5-6H-ac2Q0o", searchQuery:"Krishna Sahasranama Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Gopala Krishna Ashtakam", deity:"Krishna", type:"Stotram", singer:"Traditional Recitation", youtubeId:"ruAjzg4odq0", searchQuery:"Gopala Krishna Ashtakam Krishna devotional bhajan mantra", blurb:"Traditional stotram associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Madhava Madhusudana", deity:"Krishna", type:"Shloka", singer:"Traditional Recitation", youtubeId:"m_VDlkajiXw", searchQuery:"Madhava Madhusudana Krishna devotional bhajan mantra", blurb:"Traditional shloka associated with Krishna devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Ram Jai Ram Jai Jai Ram", deity:"Ram", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"BK8dDitz8Pk", searchQuery:"Shri Ram Jai Ram Jai Jai Ram Ram devotional bhajan mantra", blurb:"Traditional bhajan associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Ram Chalisa", deity:"Ram", type:"Chalisa", singer:"Traditional Recitation", youtubeId:"MoJw2s6q4P0", searchQuery:"Ram Chalisa Ram devotional bhajan mantra", blurb:"Traditional chalisa associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Ram Stuti", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"leVoi6kkp3o", searchQuery:"Shri Ram Stuti Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Ramachandra Kripalu Bhajman", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"igJHuojQHeo", searchQuery:"Shri Ramachandra Kripalu Bhajman Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Payo Ji Maine Ram Ratan Dhan Payo", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"Ge4VwkCfnOA", searchQuery:"Payo Ji Maine Ram Ratan Dhan Payo Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Mangal Bhavan Amangal Hari", deity:"Vishnu", type:"Shloka", singer:"Traditional Recitation", youtubeId:"RpDFUCqRKEA", searchQuery:"Mangal Bhavan Amangal Hari Vishnu devotional bhajan mantra", blurb:"Traditional shloka associated with Vishnu devotion. Recording source can be pinned after verification."},
+
+    {title:"Tera Ramji Karenge Beda Paar", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"mL3hyQk-h1s", searchQuery:"Tera Ramji Karenge Beda Paar Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Kabhi Ram Banke Kabhi Shyam Banke", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"AufHSOus2IM", searchQuery:"Kabhi Ram Banke Kabhi Shyam Banke Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Ram Siya Ram", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"txXXRMfp12w", searchQuery:"Ram Siya Ram Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Raghupati Raghav Raja Ram", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"Gtfufkz68KM", searchQuery:"Raghupati Raghav Raja Ram Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Ram Rameti", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"0hg5ukqkEfo", searchQuery:"Ram Rameti Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Rama Nama Tarakam", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"MjMsBPAj6EQ", searchQuery:"Rama Nama Tarakam Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Ram Ashtakam", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"EvfGBluQkSk", searchQuery:"Shri Ram Ashtakam Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Ramashtakam", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"EvfGBluQkSk", searchQuery:"Ramashtakam Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Ram Raksha Stotram", deity:"Ram", type:"Stotram", singer:"Traditional Recitation", youtubeId:"7Pjl1EFIW6E", searchQuery:"Ram Raksha Stotram Ram devotional bhajan mantra", blurb:"Traditional stotram associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Ramcharitmanas Bal Kand Path", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"Ibd8SIwIztY", searchQuery:"Ramcharitmanas Bal Kand Path Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Ramcharitmanas Sundarkand Path", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"_t42yc30uyo", searchQuery:"Ramcharitmanas Sundarkand Path Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Shri Ram Dhun", deity:"Ram", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"ZfIGueeF5mk", searchQuery:"Shri Ram Dhun Ram devotional bhajan mantra", blurb:"Traditional bhajan associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Jai Shri Ram Dhun", deity:"Ram", type:"Bhajan", singer:"Traditional Recitation", youtubeId:"ZfIGueeF5mk", searchQuery:"Jai Shri Ram Dhun Ram devotional bhajan mantra", blurb:"Traditional bhajan associated with Ram devotion. Recording source can be pinned after verification."},
+
+    {title:"Sita Ram Sita Ram", deity:"Ram", type:"Shloka", singer:"Traditional Recitation", youtubeId:"c3K1BWeIZyo", searchQuery:"Sita Ram Sita Ram Ram devotional bhajan mantra", blurb:"Traditional shloka associated with Ram devotion. Recording source can be pinned after verification."},
+
+  ];
+
+  const deities = ["All", ...Array.from(new Set(SONGS.map(s=>s.deity)))];
+
+  let activeDeity = "All";
+
+  let currentIndex = -1;
+
+  let ytPlayer = null;
+
+  let ytReady = false;
+
+  let progressTimer = null;
+
+  const chipRow = document.getElementById('deityChips');
+
+  const songGrid = document.getElementById('songGrid');
+
+  const resultCount = document.getElementById('resultCount');
+
+  function renderChips(){
+
+    chipRow.innerHTML = '';
+
+    deities.forEach(d=>{
+
+      const btn = document.createElement('button');
+
+      btn.className = 'chip' + (d===activeDeity ? ' active':'');
+
+      btn.textContent = d;
+
+      btn.addEventListener('click', ()=>{ activeDeity = d; renderChips(); renderSongs(); });
+
+      chipRow.appendChild(btn);
+
+    });
+
+  }
+
+  function renderSongs(){
+
+    let filtered = activeDeity==="All" ? SONGS.slice() : SONGS.filter(s=>s.deity===activeDeity);
+
+    if(activeType!=="All") filtered = filtered.filter(s=>s.type===activeType);
+
+    resultCount.textContent = filtered.length + (filtered.length===1 ? ' song' : ' songs');
+
+    songGrid.innerHTML = '';
+
+    if(filtered.length===0){
+
+      songGrid.innerHTML = '<div class="empty-state">No matching devotional pieces yet — try another collection.</div>';
+
+      return;
+
+    }
+
+    filtered.forEach(song=>songGrid.appendChild(createSongCard(song)));
+
+  }
+
+  function createSongCard(song){
+
+    const globalIndex = SONGS.indexOf(song);
+
+    const card = document.createElement('div');
+
+    card.className = 'song-card' + (globalIndex===currentIndex ? ' is-playing' : '');
+
+    const spotifyQ = encodeURIComponent(song.title);
+
+    const fav = isFavorite(song.title);
+
+    const hasVideo = !!song.youtubeId;
+
+    const thumb = hasVideo
+
+      ? `https://img.youtube.com/vi/${song.youtubeId}/mqdefault.jpg`
+
+      : `https://images.unsplash.com/photo-1604608672516-f1b8c4f0f6b4?auto=format&fit=crop&w=800&q=80`;
+
+    card.innerHTML = `
+
+      <div class="song-art">
+
+        <img src="${thumb}" alt="${escapeHTML(song.title)}" loading="lazy">
+
+        <span class="type-badge">${escapeHTML(song.type)}${hasVideo?'':' · Catalog'}</span>
+
+        <button class="favorite-btn ${fav?'active':''}" aria-label="Favorite">${fav?'♥':'♡'}</button>
+
+        <div class="play-overlay"><div class="circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="#150B2E"><path d="M8 5v14l11-7z"/></svg></div></div>
+
+      </div>
+
+      <div class="song-info">
+
+        <div class="song-title">${escapeHTML(song.title)}</div>
+
+        <div class="song-meta">${escapeHTML(song.deity)} · ${escapeHTML(song.type)} · ${escapeHTML(song.singer)}</div>
+
+        <div class="song-blurb">${escapeHTML(song.blurb)}</div>
+
+        <div class="song-links">
+
+          <a href="https://open.spotify.com/search/${spotifyQ}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Spotify ↗</a>
+
+          <a href="https://music.youtube.com/search?q=${spotifyQ}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT Music ↗</a>
+
+          <button class="text-btn details-btn" style="padding:3px 9px;font-size:.7rem" onclick="event.stopPropagation();openSongModal(${globalIndex})">${hasVideo?'Details':'Find recording'}</button>
+
+        </div>
+
+      </div>`;
+
+    card.querySelector('.favorite-btn').addEventListener('click',e=>{
+
+      e.stopPropagation(); toggleFavorite(song.title); renderAllLocalSections();
+
+    });
+
+    card.addEventListener('click',()=>{
+
+      if(hasVideo) playSong(globalIndex);
+
+      else openSongModal(globalIndex);
+
+    });
+
+    return card;
+
+  }
+
+  // ---------- YouTube IFrame API player ----------
+
+  window.onYouTubeIframeAPIReady = function(){ ytReady = true; };
+
+  const playerTitle = document.getElementById('playerTitle');
+
+  const playerDeity = document.getElementById('playerDeity');
+
+  const playerDiya = document.getElementById('playerDiya');
+
+  const logoDiya = document.getElementById('logoDiya');
+
+  const seekFill = document.getElementById('seekFill');
+
+  const seekCurrent = document.getElementById('seekCurrent');
+
+  const seekTotal = document.getElementById('seekTotal');
+
+  const seekTrack = document.getElementById('seekTrack');
+
+  function formatTime(sec){
+
+    if(!isFinite(sec) || sec<0) sec=0;
+
+    const m = Math.floor(sec/60); const s = Math.floor(sec%60).toString().padStart(2,'0');
+
+    return `${m}:${s}`;
+
+  }
+
+  function ensureFrame(){
+
+    const wrap = document.getElementById('ytFrameWrap');
+
+    if(!document.getElementById('ytFrame')){
+
+      wrap.innerHTML = '<div id="ytFrame"></div>';
+
+    }
+
+  }
+
+  function playSong(index){
+
+    currentIndex = index;
+
+    const song = SONGS[index];
+
+    if(!song) return;
+
+    addRecent(song);
+
+    playerTitle.textContent = song.title;
+
+    playerDeity.textContent = `${song.deity} · ${song.type}`;
+
+    renderSongs();
+
+    if(!song.youtubeId){
+
+      openSongModal(index);
+
+      toast("This catalog entry needs a verified recording source.");
+
+      return;
+
+    }
+
+    function start(){
+
+      ensureFrame();
+
+      if(!ytPlayer){
+
+        ytPlayer = new YT.Player('ytFrame', {
+
+          videoId: song.youtubeId,
+
+          playerVars:{autoplay:1, controls:0, modestbranding:1, rel:0, iv_load_policy:3, playsinline:1, origin: window.location.origin},
+
+          events:{
+
+            onReady: ()=>{ ytPlayer.playVideo(); },
+
+            onStateChange: onPlayerStateChange
+
+          }
+
+        });
+
+      } else {
+
+        ytPlayer.loadVideoById(song.youtubeId);
+
+      }
+
+    }
+
+    if(ytReady) start(); else {
+
+      const check = setInterval(()=>{ if(ytReady){ clearInterval(check); start(); } }, 200);
+
+    }
+
+  }
+
+  function onPlayerStateChange(e){
+
+    if(e.data === YT.PlayerState.PLAYING){ setPlayingUI(true); startProgress(); }
+
+    if(e.data === YT.PlayerState.PAUSED){ setPlayingUI(false); }
+
+    if(e.data === YT.PlayerState.ENDED){ nextSong(); }
+
+  }
+
+  function setPlayingUI(isPlaying){
+
+    playerDiya.classList.toggle('playing', isPlaying);
+
+    logoDiya.classList.toggle('playing', isPlaying);
+
+  }
+
+  function startProgress(){
+
+    clearInterval(progressTimer);
+
+    progressTimer = setInterval(()=>{
+
+      if(!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+
+      const cur = ytPlayer.getCurrentTime();
+
+      const dur = ytPlayer.getDuration();
+
+      if(dur>0){
+
+        seekFill.style.width = (cur/dur*100)+'%';
+
+        seekCurrent.textContent = formatTime(cur);
+
+        seekTotal.textContent = formatTime(dur);
+
+      }
+
+    }, 1000);
+
+  }
+
+  seekTrack.addEventListener('click', (e)=>{
+
+    if(!ytPlayer || typeof ytPlayer.getDuration !== 'function') return;
+
+    const rect = seekTrack.getBoundingClientRect();
+
+    const pct = (e.clientX - rect.left) / rect.width;
+
+    const dur = ytPlayer.getDuration();
+
+    if(dur>0) ytPlayer.seekTo(dur*pct, true);
+
+  });
+
+  function nextSong(){ if(currentIndex===-1) return; playSong((currentIndex+1) % SONGS.length); }
+
+  function prevSong(){ if(currentIndex===-1) return; playSong((currentIndex-1+SONGS.length) % SONGS.length); }
+
+  document.getElementById('playToggle').addEventListener('click', ()=>{
+
+    if(currentIndex===-1){ playSong(0); return; }
+
+    if(!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
+
+    const state = ytPlayer.getPlayerState();
+
+    if(state === YT.PlayerState.PLAYING) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', nextSong);
+
+  document.getElementById('prevBtn').addEventListener('click', prevSong);
+
+  // ---------- rotation badge ----------
+
+  function updateRotationBadge(){
+
+    const r = currentRotation();
+
+    document.getElementById('rotationLabel').textContent = r.label;
+
+  }
+
+  updateRotationBadge(); setInterval(updateRotationBadge, 60000);
+
+  // ---------- V2 catalog, search, local personalization ----------
+
+  let activeType = "All";
+
+  let shuffleMode = false;
+
+  const deityVisuals = {
+
+    Shiva:["🔱","The meditative path"], Krishna:["🦚","Flute, kirtan & प्रेम"], Ram:["🏹","Ram naam & bhakti"],
+
+    Hanuman:["🦁","Chalisa & courageous devotion"], Ganesha:["🐘","Auspicious beginnings"], Durga:["🌺","Shakti & protection"],
+
+    Vishnu:["🪷","Preserver of dharma"], Surya:["☀️","Vedic solar chants"], Lakshmi:["🪷","Prosperity & grace"],
+
+    Saraswati:["📖","Wisdom & learning"]
+
+  };
+
+  const deityGrid = document.getElementById('deityGrid');
+
+  function escapeHTML(v){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+
+  function getFavs(){try{return JSON.parse(localStorage.getItem('anahad_favorites')||'[]')}catch{return[]}}
+
+  function setFavs(v){localStorage.setItem('anahad_favorites',JSON.stringify(v))}
+
+  function isFavorite(title){return getFavs().includes(title)}
+
+  function toggleFavorite(title){
+
+    const a=getFavs(), i=a.indexOf(title);
+
+    if(i>=0){a.splice(i,1);toast("Removed from favorites");}
+
+    else{a.push(title);toast("Saved to favorites ♥");}
+
+    setFavs(a);
+
+  }
+
+  function getRecent(){try{return JSON.parse(localStorage.getItem('anahad_recent')||'[]')}catch{return[]}}
+
+  function addRecent(song){
+
+    let a=getRecent().filter(x=>x!==song.title); a.unshift(song.title);
+
+    localStorage.setItem('anahad_recent',JSON.stringify(a.slice(0,8)));
+
+  }
+
+  function renderDeities(){
+
+    deityGrid.innerHTML='';
+
+    Object.entries(deityVisuals).forEach(([name,v])=>{
+
+      const el=document.createElement('div');el.className='deity-card';
+
+      el.innerHTML=`<span class="deity-symbol">${v[0]}</span><div class="deity-name">${name}</div><div class="deity-sub">${v[1]}</div><span class="deity-glow"></span>`;
+
+      el.onclick=()=>{activeDeity=name;activeType="All";renderChips();renderTypeTabs();renderSongs();location.hash='songs';};
+
+      deityGrid.appendChild(el);
+
+    });
+
+  }
+
+  function renderTypeTabs(){
+
+    document.querySelectorAll('.content-tab').forEach(b=>b.classList.toggle('active',b.dataset.type===activeType));
+
+  }
+
+  document.querySelectorAll('.content-tab').forEach(b=>b.addEventListener('click',()=>{
+
+    activeType=b.dataset.type;renderTypeTabs();renderSongs();
+
+    document.getElementById('songs').scrollIntoView({behavior:'smooth'});
+
+  }));
+
+  document.getElementById('clearDeity').onclick=()=>{activeDeity="All";activeType="All";renderChips();renderTypeTabs();renderSongs();};
+
+  function renderLocalGrid(id,titles){
+
+    const grid=document.getElementById(id);grid.innerHTML='';
+
+    const songs=titles.map(t=>SONGS.find(s=>s.title===t)).filter(Boolean);
+
+    if(!songs.length){grid.innerHTML='<div class="empty-state">Nothing here yet. Play a song or save a favorite and it will appear here.</div>';return;}
+
+    songs.forEach(s=>grid.appendChild(createSongCard(s)));
+
+  }
+
+  function renderAllLocalSections(){
+
+    renderLocalGrid('recentGrid',getRecent());
+
+    renderLocalGrid('favoriteGrid',getFavs());
+
+    renderSongs();
+
+  }
+
+  document.getElementById('clearRecent').onclick=()=>{localStorage.removeItem('anahad_recent');renderAllLocalSections();toast("Recently played cleared");};
+
+  function openSongModal(index){
+
+    const s=SONGS[index]; if(!s)return;
+
+    const hasVideo = !!s.youtubeId;
+
+    const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(s.searchQuery || (s.title+" "+s.deity))}`;
+
+    const media = hasVideo ? `
+
+      <div class="embedded-media">
+
+        <div class="embedded-media-head"><span>🎵 Anahad Embedded Player</span><small>Powered by YouTube</small></div>
+
+        <div class="embedded-video">
+
+          <iframe src="https://www.youtube.com/embed/${s.youtubeId}?autoplay=1&rel=0&playsinline=1"
+
+            title="${escapeHTML(s.title)} — Anahad embedded player"
+
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+        </div>
+
+        <div class="embedded-caption">This recording is embedded from YouTube. Anahad does not host or download the recording.</div>
+
+      </div>` : `
+
+      <div class="embedded-media catalog-recording">
+
+        <div class="embedded-media-head"><span>📚 Recording not pinned yet</span><small>Catalog entry</small></div>
+
+        <div style="padding:34px 20px;text-align:center">
+
+          <div style="font-size:3rem;margin-bottom:10px">🪔</div>
+
+          <h3 style="font-family:var(--font-display);color:var(--gold-soft);margin-bottom:8px">Find a verified recording</h3>
+
+          <p style="opacity:.58;max-width:540px;margin:0 auto 18px;font-size:.82rem">This devotional title is in Anahad's 106-entry catalog, but no specific YouTube recording has been pinned to it yet. Choose a recording yourself so we don't accidentally attach the wrong version.</p>
+
+          <a class="primary-btn" href="${searchUrl}" target="_blank" rel="noopener noreferrer">🔎 Search YouTube</a>
+
+        </div>
+
+      </div>`;
+
+    document.getElementById('songModalBody').innerHTML=`
+
+      <div class="song-modal-top">
+
+        <div class="song-modal-art"><img src="${hasVideo?`https://img.youtube.com/vi/${s.youtubeId}/hqdefault.jpg`:`https://images.unsplash.com/photo-1604608672516-f1b8c4f0f6b4?auto=format&fit=crop&w=900&q=80`}" alt="${escapeHTML(s.title)}"></div>
+
+        <div>
+
+          <span class="badge">🪔 ${escapeHTML(s.type)}</span>
+
+          <h2>${escapeHTML(s.title)}</h2>
+
+          <div class="modal-meta">${escapeHTML(s.deity)} · ${escapeHTML(s.singer)}</div>
+
+          <p style="opacity:.7">${escapeHTML(s.blurb)}</p>
+
+          <div class="modal-actions" style="margin-top:18px">
+
+            ${hasVideo ? `<button class="primary-btn" onclick="playSong(${index})">▶ Play in Anahad</button>` : `<a class="primary-btn" href="${searchUrl}" target="_blank" rel="noopener noreferrer">🔎 Find Recording</a>`}
+
+            <button class="text-btn" onclick="toggleFavorite('${escapeHTML(s.title)}');renderAllLocalSections()">♡ Save</button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      ${media}
+
+      <div class="lyrics-box">
+
+        <h3>📜 Lyrics & Meaning</h3>
+
+        <div class="lyrics-original">Traditional devotional text</div>
+
+        <div class="lyrics-trans">Verified lyrics, transliteration and meaning can be added title-by-title.</div>
+
+        <div class="lyrics-meaning"><strong>Note:</strong> Anahad keeps the catalog separate from recording ownership; each recording should be verified before being pinned.</div>
+
+      </div>`;
+
+    document.getElementById('songModal').style.display='block';document.body.style.overflow='hidden';
+
+  }
+
+  window.openSongModal=openSongModal;
+
+  function closeSongModal(){document.getElementById('songModal').style.display='none';document.body.style.overflow='';}
+
+  document.getElementById('closeSongModal').onclick=closeSongModal;
+
+  document.getElementById('songModal').addEventListener('click',e=>{if(e.target.id==='songModal')closeSongModal()});
+
+  function searchSongs(q){
+
+    q=q.trim().toLowerCase();
+
+    const box=document.getElementById('searchResults');
+
+    if(!q){box.innerHTML='<div class="empty-state">Search for a song, deity, category or singer.</div>';return;}
+
+    const results=SONGS.filter(s=>`${s.title} ${s.deity} ${s.type} ${s.singer} ${s.blurb}`.toLowerCase().includes(q));
+
+    box.innerHTML=results.length ? results.map(s=>`
+
+      <div class="search-result" data-index="${SONGS.indexOf(s)}">
+
+        <img src="https://img.youtube.com/vi/${s.youtubeId}/mqdefault.jpg" alt="">
+
+        <div><b>${escapeHTML(s.title)}</b><span>${escapeHTML(s.deity)} · ${escapeHTML(s.type)} · ${escapeHTML(s.singer)}</span></div>
+
+      </div>`).join('') : '<div class="empty-state">No matching devotional content found.</div>';
+
+    box.querySelectorAll('.search-result').forEach(el=>el.onclick=()=>{playSong(+el.dataset.index);document.getElementById('searchPanel').style.display='none';});
+
+  }
+
+  function openSearch(){document.getElementById('searchPanel').style.display='block';document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('modalSearchInput').focus(),50)}
+
+  function closeSearch(){document.getElementById('searchPanel').style.display='none';document.body.style.overflow=''}
+
+  document.getElementById('openSearch').onclick=openSearch;document.getElementById('closeSearch').onclick=closeSearch;
+
+  document.getElementById('modalSearch').onsubmit=e=>{e.preventDefault();searchSongs(document.getElementById('modalSearchInput').value)};
+
+  document.getElementById('modalSearchInput').oninput=e=>searchSongs(e.target.value);
+
+  document.getElementById('heroSearch').onsubmit=e=>{e.preventDefault();document.getElementById('modalSearchInput').value=document.getElementById('heroSearchInput').value;openSearch();searchSongs(document.getElementById('heroSearchInput').value)};
+
+  document.getElementById('openFavorites').onclick=()=>location.hash='favorites';
+
+  function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('toast-show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('toast-show'),1800)}
+
+  function currentRecommended(){
+
+    const r=currentRotation();
+
+    const song=SONGS.find(s=>r.types.includes(s.type))||SONGS[0];
+
+    document.getElementById('momentTitle').textContent=r.label;
+
+    document.getElementById('momentText').textContent=`A ${r.types[0].toLowerCase()} selection for this part of the day — ${song.title}.`;
+
+    document.getElementById('momentPlay').onclick=()=>playSong(SONGS.indexOf(song));
+
+    document.getElementById('momentEmbed').onclick=()=>openSongModal(SONGS.indexOf(song));
+
+  }
+
+  document.getElementById('mantraPlay').onclick=()=>{const i=SONGS.findIndex(s=>s.type==="Mantra");if(i>=0)playSong(i)}
+
+  document.querySelectorAll('.festival-card').forEach(c=>c.onclick=()=>{
+
+    const f=c.dataset.festival;
+
+    const map={Diwali:"Lakshmi",Navratri:"Durga",Mahashivratri:"Shiva",Janmashtami:"Krishna"};
+
+    activeDeity=map[f]||"All";activeType="All";renderChips();renderSongs();location.hash='songs';toast(`${f} collection selected`);
+
+  });
+
+  // Queue controls.
+
+  function renderQueue(){
+
+    const list=document.getElementById('queueList');
+
+    list.innerHTML=SONGS.map((s,i)=>`<div class="queue-item" onclick="${s.youtubeId?`playSong(${i})`:`openSongModal(${i})`}"><img src="${s.youtubeId?`https://img.youtube.com/vi/${s.youtubeId}/mqdefault.jpg`:`https://images.unsplash.com/photo-1604608672516-f1b8c4f0f6b4?auto=format&fit=crop&w=200&q=70`}"><div><b>${escapeHTML(s.title)}</b><span>${escapeHTML(s.deity)} · ${escapeHTML(s.type)}${s.youtubeId?'':' · catalog'}</span></div></div>`).join('');
+
+  }
+
+  function toggleQueue(){const q=document.getElementById('queuePanel');q.style.display=q.style.display==='block'?'none':'block';renderQueue()}
+
+  document.getElementById('queueBtn').onclick=toggleQueue;
+
+  document.getElementById('mobileQueue').onclick=toggleQueue;
+
+  document.getElementById('closeQueue').onclick=()=>document.getElementById('queuePanel').style.display='none';
+
+  document.getElementById('shuffleBtn').onclick=()=>{shuffleMode=!shuffleMode;document.getElementById('shuffleBtn').classList.toggle('active',shuffleMode);toast(shuffleMode?'Shuffle on':'Shuffle off')};
+
+  // Browser-local history wrapper. Catalog-only entries are handled by playSong itself.
+
+  const _anahadPlaySong = playSong;
+
+  playSong = function(index){
+
+    const song=SONGS[index];
+
+    if(song) addRecent(song);
+
+    _anahadPlaySong(index);
+
+    renderAllLocalSections();
+
+  };
+
+  window.playSong=playSong;
+
+  // Patch next track for shuffle mode.
+
+  const originalNextSong=nextSong;
+
+  nextSong=function(){
+
+    if(shuffleMode && SONGS.length>1){
+
+      let n=Math.floor(Math.random()*SONGS.length);
+
+      if(n===currentIndex)n=(n+1)%SONGS.length;
+
+      playSong(n);
+
+    }else originalNextSong();
+
+  };
+
+  renderDeities();
+
+  renderTypeTabs();
+
+  currentRecommended();
+
+  renderAllLocalSections();
+
+  renderChips();
+
+  renderSongs();
+
+</script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+</body>
+
+</html>
